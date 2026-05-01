@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пешеходный светофор</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wrapper">
+        <div class="main_content">
+            <div class="light">
+                <div id="green"></div>
+                <div id="red" class="active"></div>
+            </div>
+            <div class="road">
+                <div class="white"></div>
+                <div class="black"></div>
+                <div class="white"></div>
+                <div class="black"></div>
+                <div class="white"></div>
+                <div class="black"></div>
+                <div class="white"></div>
+                <div class="black"></div>
+            </div>
+            <button class="go-btn">Идти</button>
+        </div>
+    </div>
+
+    <div class="modal-container">
+        <div class="modal">
+            <div class="modal_header">
+                <span>Выберите направление</span>
+                <img src="Krestiksvgpng.ru_.svg" class="close-btn">
+            </div>
+            <div class="modal_form">
+                <label>
+                    <input type="radio" name="direction" value="up" checked> Вверх
+                </label>
+                <label>
+                    <input type="radio" name="direction" value="down"> Вниз
+                </label>
+                <button class="modal_button" disabled>Подтвердить</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
