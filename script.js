@@ -1,5 +1,4 @@
 const crosswalk = {
-    // cвойства
     modalContainer: document.querySelector('.modal-container'),
     modal: document.querySelector('.modal'),
     submitBtn: document.querySelector('.modal_button'),
@@ -11,81 +10,62 @@ const crosswalk = {
     road: document.querySelector('.road'),
     greenLight: document.getElementById('green'),
     redLight: document.getElementById('red'),
-    
-    // запуск
-    init: function() {
-        // зебра
+
+    main() {
         this.whiteStripes.forEach(stripe => {
             stripe.style.backgroundColor = 'white';
         });
         this.blackStripes.forEach(stripe => {
             stripe.style.backgroundColor = 'black';
         });
-        
-        // светофор
+
         this.greenLight.addEventListener('click', (event) => this.changeTheLight(event));
         this.redLight.addEventListener('click', (event) => this.changeTheLight(event));
-        
-        // модалка
         this.goBtn.addEventListener('click', () => this.checkTrafficLight());
-        this.closeBtn.addEventListener('click', () => this.closeModal());
+        this.closeBtn.addEventListener('click', () => this.toggleModal(false));
         this.submitBtn.addEventListener('click', (event) => this.submitDirection(event));
         this.modalContainer.addEventListener('click', (event) => {
-            if (event.target === this.modalContainer) this.closeModal();
+            if (event.target === this.modalContainer) this.toggleModal(false);
         });
     },
-    
-    // методы
-    changeTheLight: function(event) {
+
+    changeTheLight(event) {
         const clickedLight = event.target;
-        
-        if (clickedLight.classList.contains('active')) {
-            return;
-        }
-        
+        if (clickedLight.classList.contains('active')) return;
         clickedLight.classList.add('active');
-        
         if (clickedLight.previousElementSibling) {
             clickedLight.previousElementSibling.classList.remove('active');
         } else if (clickedLight.nextElementSibling) {
             clickedLight.nextElementSibling.classList.remove('active');
         }
     },
-    
-    addArrows: function(direction) {
+
+    addArrows(direction) {
         this.whiteStripes.forEach(stripe => {
             stripe.innerHTML = '';
             stripe.style.display = 'flex';
             stripe.style.justifyContent = 'center';
             stripe.style.alignItems = 'center';
         });
-        
         for (let i = 0; i < this.whiteStripes.length; i++) {
             const img = document.createElement('img');
             img.src = 'arrow-up.svg';
-            img.className = 'arrow';
             img.style.width = '50px';
             img.style.height = '50px';
-            
-            if (direction === 'down') {
-                img.style.transform = 'rotate(180deg)';
-            }
-            
+            if (direction === 'down') img.style.transform = 'rotate(180deg)';
             this.whiteStripes[i].appendChild(img);
         }
     },
-    
-    checkTrafficLight: function() {
+
+    checkTrafficLight() {
         const isGreenActive = this.greenLight.classList.contains('active');
-        
         if (isGreenActive) {
-            this.openModal();
+            this.toggleModal(true);
         } else {
             let intervalCount = 0;
             const interval = setInterval(() => {
                 this.road.classList.toggle('red');
                 intervalCount++;
-                
                 if (intervalCount >= 6) {
                     clearInterval(interval);
                     this.road.classList.remove('red');
@@ -93,37 +73,29 @@ const crosswalk = {
             }, 300);
         }
     },
-    
-    openModal: function() {
-        this.modalContainer.classList.add('active');
-        this.modal.classList.add('active');
-        this.submitBtn.disabled = false;
+
+    toggleModal(open) {
+        if (open) {
+            this.modalContainer.classList.add('active');
+            this.modal.classList.add('active');
+            this.submitBtn.disabled = false;
+        } else {
+            this.modalContainer.classList.remove('active');
+            this.modal.classList.remove('active');
+            this.submitBtn.disabled = true;
+        }
     },
-    
-    closeModal: function() {
-        this.modalContainer.classList.remove('active');
-        this.modal.classList.remove('active');
-        this.submitBtn.disabled = true;
-    },
-    
-    submitDirection: function(event) {
+
+    submitDirection(event) {
         event.preventDefault();
-        
         let selectedDirection = null;
         this.radioButtons.forEach(radio => {
-            if (radio.checked) {
-                selectedDirection = radio.value;
-            }
+            if (radio.checked) selectedDirection = radio.value;
         });
-        
-        if (selectedDirection === 'up') {
-            this.addArrows('up');
-        } else if (selectedDirection === 'down') {
-            this.addArrows('down');
-        }
-        
-        this.closeModal();
+        if (selectedDirection === 'up') this.addArrows('up');
+        else if (selectedDirection === 'down') this.addArrows('down');
+        this.toggleModal(false);
     }
 };
 
-crosswalk.init();
+crosswalk.main();
